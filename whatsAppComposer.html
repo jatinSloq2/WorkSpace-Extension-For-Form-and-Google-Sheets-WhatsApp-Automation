@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base target="_top">
+  <title>Send WhatsApp Messages</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+    }
+
+    .composer-container {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 32px;
+      box-sizing: border-box;
+      animation: fadeIn 0.6s ease-out;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .composer-header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #E4E7EA;
+      animation: slideDown 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .composer-header h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #075E54;
+      letter-spacing: -0.5px;
+    }
+
+    .composer-subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: #667781;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .form-container {
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #075E54;
+      margin-bottom: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .required::after {
+      content: " *";
+      color: #EF4444;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border: 2px solid #E4E7EA;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #FAFAFA;
+      color: #111827;
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #25D366;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
+      transform: translateY(-1px);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='16' height='12' viewBox='0 0 16 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 0L8 6 14 0 16 2 8 10 0 2z' fill='%23667781'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 16px 12px;
+      appearance: none;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #F8F9FA;
+      border: 1px solid #E4E7EA;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #25D366;
+    }
+
+    .checkbox-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #075E54;
+      margin: 0;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .schedule-fields {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+      display: none;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .send-button {
+      width: 100%;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.3px;
+      margin-top: 32px;
+    }
+
+    .send-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .send-button:hover::before {
+      left: 100%;
+    }
+
+    .send-button:hover {
+      background: linear-gradient(135deg, #20BA5A 0%, #0F7A6B 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .send-button:disabled {
+      background: #9CA3AF;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .send-button:disabled::before {
+      display: none;
+    }
+
+    .template-preview {
+      border: 2px solid #E4E7EA;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      max-height: 400px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      animation: fadeIn 0.5s ease-out;
+      width: 100%;
+      box-sizing: border-box;
+      word-wrap: break-word;
+    }
+
+    .template-preview.hidden {
+      display: none;
+    }
+
+    .preview-header {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #075E54;
+      border-bottom: 2px solid #E4E7EA;
+      padding-bottom: 12px;
+    }
+
+    .template-preview img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: block;
+    }
+
+    .template-preview video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 200px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .header-text {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #075E54;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .body-text {
+      font-size: 16px;
+      color: #374151;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: #667781;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      font-style: italic;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .buttons-container {
+      margin-top: 16px;
+    }
+
+    .buttons-container button,
+    .buttons-container a {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .buttons-container button {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .buttons-container a {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      color: #075E54;
+      border: 1px solid #25D366;
+    }
+
+    .buttons-container a:hover {
+      background: linear-gradient(135deg, #DCF2DC 0%, #E8F5E8 100%);
+      transform: translateY(-1px);
+    }
+
+    .message {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      animation: slideIn 0.3s ease-out;
+      line-height: 1.4;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .message.success {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      color: #075E54;
+      border: 2px solid #25D366;
+    }
+
+    .message.error {
+      background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+      color: #DC2626;
+      border: 2px solid #EF4444;
+    }
+
+    .message.hidden {
+      display: none;
+    }
+
+    .loader {
+      display: none;
+      border: 4px solid #E4E7EA;
+      border-top: 4px solid #25D366;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      animation: spin 1s linear infinite;
+      margin: 16px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .variable-note {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 24px;
+      border-left: 4px solid #F59E0B;
+      animation: fadeIn 0.5s ease-out;
+      line-height: 1.5;
+    }
+
+    .variable-note strong {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .variable-note.hidden {
+      display: none;
+    }
+
+    .template-preview::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .template-preview::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 3px;
+    }
+
+    .template-preview::-webkit-scrollbar-thumb {
+      background: #25D366;
+      border-radius: 3px;
+    }
+
+    .template-preview::-webkit-scrollbar-thumb:hover {
+      background: #20BA5A;
+    }
+
+    /* Ensure content doesn't cause horizontal overflow */
+    .template-preview * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .composer-container {
+        padding: 20px;
+      }
+      
+      .composer-header h2 {
+        font-size: 28px;
+      }
+      
+      .composer-subtitle {
+        font-size: 15px;
+      }
+      
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      input[type="text"],
+      input[type="date"],
+      input[type="time"],
+      select,
+      textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .template-preview {
+        padding: 16px;
+      }
+      
+      .template-preview img,
+      .template-preview video {
+        max-height: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="composer-container">
+    <div class="composer-header">
+      <h2>Send WhatsApp Messages</h2>
+      <p class="composer-subtitle">Compose and send messages to your contacts</p>
+    </div>
+
+    <div class="form-container">
+      <form id="whatsappForm">
+        <div class="form-group">
+          <label for="mobileRange" class="required">Mobile Number Column Range</label>
+          <input type="text" id="mobileRange" placeholder="e.g., B2:B10" required>
+        </div>
+
+        <div class="form-group">
+          <label for="templateSelect" class="required">Select Template</label>
+          <select id="templateSelect" required>
+            <option value="">-- Select a Template --</option>
+            <?!= templates.map(t => `<option value="${t.id}">${t.name} (${t.language})</option>`).join('') ?>
+          </select>
+        </div>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="templatePreview" class="template-preview hidden">
+          <div class="preview-header">Template Preview</div>
+          <div id="previewContent"></div>
+        </div>
+
+        <div id="variableInputsContainer"></div>
+
+        <div class="variable-note hidden" id="variablePara">
+          <strong>Variable Headers:</strong> If your template has {{1}}, {{2}}, etc., select the corresponding column headers from your spreadsheet. 
+          The system will use these column values to replace the variables in your template.
+        </div>
+
+        <div class="form-group">
+          <label for="campName" class="required">Campaign Name</label>
+          <input type="text" id="campName" placeholder="e.g., Summer Promo 2025" required>
+        </div>
+
+        <div class="checkbox-container">
+          <input type="checkbox" id="scheduleCheckbox">
+          <label for="scheduleCheckbox" class="checkbox-label">Schedule for later</label>
+        </div>
+
+        <div id="scheduleFields" class="schedule-fields">
+          <div class="schedule-grid">
+            <div class="form-group">
+              <label for="scheduleDate" class="required">Date</label>
+              <input type="date" id="scheduleDate">
+            </div>
+            <div class="form-group">
+              <label for="scheduleTime" class="required">Time</label>
+              <input type="time" id="scheduleTime">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="send-button" id="sendButton">Send WhatsApp Messages</button>
+      </form>
+
+      <div id="message" class="message hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    const allTemplates = <?!= JSON.stringify(templates) ?>;
+    const user = <?!= JSON.stringify(user) ?>;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const templateSelect = document.getElementById('templateSelect');
+      const templatePreview = document.getElementById('templatePreview');
+      const previewContent = document.getElementById('previewContent');
+      const whatsappForm = document.getElementById('whatsappForm');
+      const sendButton = document.getElementById('sendButton');
+      const messageDiv = document.getElementById('message');
+      const variablePara = document.getElementById('variablePara');
+      const loader = document.getElementById('loader');
+
+      const scheduleCheckbox = document.getElementById('scheduleCheckbox');
+      const scheduleFields = document.getElementById('scheduleFields');
+      const scheduleDateInput = document.getElementById('scheduleDate');
+      const scheduleTimeInput = document.getElementById('scheduleTime');
+
+      // Toggle scheduling fields visibility
+      scheduleCheckbox.addEventListener('change', () => {
+        if (scheduleCheckbox.checked) {
+          scheduleFields.style.display = 'block';
+          scheduleDateInput.required = true;
+          scheduleTimeInput.required = true;
+        } else {
+          scheduleFields.style.display = 'none';
+          scheduleDateInput.required = false;
+          scheduleTimeInput.required = false;
+          scheduleDateInput.value = '';
+          scheduleTimeInput.value = '';
+        }
+      });
+
+      // Get sheet headers on page load
+      let sheetHeaders = [];
+      google.script.run
+        .withSuccessHandler(function(headers) {
+          sheetHeaders = headers || [];
+        })
+        .getSheetHeaders();
+
+      google.script.run
+        .withSuccessHandler(function (rangeNotation) {
+          if (rangeNotation) {
+            document.getElementById('mobileRange').value = rangeNotation;
+          }
+        })
+        .getSelectedRangeA1Notation();
+
+      function renderTemplatePreview(template) {
+        if (!template) {
+          templatePreview.classList.add('hidden');
+          return;
+        }
+
+        previewContent.innerHTML = '';
+        templatePreview.classList.remove('hidden');
+
+        template.components.forEach(component => {
+          if (component.type === 'HEADER') {
+            if (component.format === 'IMAGE' && component.image_url) {
+              const img = document.createElement('img');
+              img.src = component.image_url;
+              img.alt = 'Template Header Image';
+              previewContent.appendChild(img);
+            } else if (component.format === 'VIDEO' && component.image_url) {
+              const video = document.createElement('video');
+              video.src = component.image_url;
+              video.controls = true;
+              video.style.width = '100%';
+              video.style.maxHeight = '200px';
+              video.style.objectFit = 'contain';
+              previewContent.appendChild(video);
+            } else if (component.format === 'TEXT' && component.text) {
+              const headerText = document.createElement('p');
+              headerText.className = 'header-text';
+              headerText.textContent = component.text;
+              previewContent.appendChild(headerText);
+            }
+          } else if (component.type === 'BODY' && component.text) {
+            const bodyText = document.createElement('p');
+            bodyText.className = 'body-text';
+            bodyText.textContent = component.text;
+            previewContent.appendChild(bodyText);
+          } else if (component.type === 'FOOTER' && component.text) {
+            const footerText = document.createElement('p');
+            footerText.className = 'footer-text';
+            footerText.textContent = component.text;
+            previewContent.appendChild(footerText);
+          } else if (component.type === 'BUTTONS' && component.buttons.length > 0) {
+            const buttonsContainer = document.createElement('div');
+            buttonsContainer.className = 'buttons-container';
+
+            component.buttons.forEach(button => {
+              if (button.type === 'PHONE_NUMBER') {
+                const link = document.createElement('a');
+                link.href = `tel:${button.number}`;
+                link.textContent = button.text;
+                link.target = '_blank';
+                buttonsContainer.appendChild(link);
+              } else if (button.type === 'URL') {
+                const link = document.createElement('a');
+                link.href = button.url;
+                link.textContent = button.text;
+                link.target = '_blank';
+                buttonsContainer.appendChild(link);
+              } else if (button.type === 'QUICK_REPLY') {
+                const quickBtn = document.createElement('button');
+                quickBtn.textContent = button.text;
+                quickBtn.disabled = true;
+                buttonsContainer.appendChild(quickBtn);
+              }
+            });
+
+            previewContent.appendChild(buttonsContainer);
+          }
+        });
+      }
+
+      function checkIfTemplateHasVariables(template) {
+        const container = document.getElementById('variableInputsContainer');
+        container.innerHTML = '';
+        const varSet = new Set();
+
+        if (template?.components) {
+          template.components.forEach(component => {
+            if (component.type === 'BODY' && component.text) {
+              const matches = component.text.match(/{{\d+}}/g);
+              if (matches) matches.forEach(v => varSet.add(v));
+            }
+          });
+        }
+
+        const sortedVars = Array.from(varSet).sort((a, b) =>
+          parseInt(a.replace(/[{}]/g, '')) - parseInt(b.replace(/[{}]/g, ''))
+        );
+
+        if (sortedVars.length > 0) {
+          variablePara.classList.remove('hidden');
+          sortedVars.forEach(v => {
+            const formGroup = document.createElement('div');
+            formGroup.className = 'form-group';
+            
+            const label = document.createElement('label');
+            label.textContent = `Select Column Header for ${v}`;
+            label.classList.add('required');
+
+            const select = document.createElement('select');
+            select.className = 'variable-header-select';
+            select.dataset.placeholderIndex = v.replace(/[{}]/g, '');
+            select.required = true;
+            
+            // Add default option
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = `-- Select header for ${v} --`;
+            select.appendChild(defaultOption);
+            
+            // Add sheet headers as options
+            sheetHeaders.forEach(header => {
+              const option = document.createElement('option');
+              option.value = header;
+              option.textContent = header;
+              select.appendChild(option);
+            });
+
+            formGroup.appendChild(label);
+            formGroup.appendChild(select);
+            container.appendChild(formGroup);
+          });
+        } else {
+          variablePara.classList.add('hidden');
+        }
+      }
+
+      templateSelect.addEventListener('change', function () {
+        const selectedId = this.value;
+
+        if (!selectedId) {
+          loader.style.display = 'none';
+          previewContent.innerHTML = '';
+          templatePreview.classList.add('hidden');
+          checkIfTemplateHasVariables(null);
+          return;
+        }
+
+        loader.style.display = 'block';
+        previewContent.innerHTML = '';
+        templatePreview.classList.add('hidden');
+
+        google.script.run
+          .withSuccessHandler(function (template) {
+            loader.style.display = 'none';
+            renderTemplatePreview(template);
+            checkIfTemplateHasVariables(template);
+          })
+          .withFailureHandler(function (err) {
+            loader.style.display = 'none';
+            console.error("Error fetching template:", err);
+            previewContent.innerHTML = '<p style="color: #EF4444;">⚠️ Failed to load template preview.</p>';
+            templatePreview.classList.remove('hidden');
+          })
+          .getTemplateById(parseInt(selectedId));
+      });
+
+      if (templateSelect.value) {
+        const initialTemplate = allTemplates.find(t => t.id == templateSelect.value);
+        renderTemplatePreview(initialTemplate);
+        templateSelect.dispatchEvent(new Event('change'));
+      }
+
+      whatsappForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendWhatsappMessages();
+      });
+
+      function sendWhatsappMessages() {
+        const mobileRange = document.getElementById('mobileRange').value.trim();
+        const templateId = document.getElementById('templateSelect').value;
+        const campName = document.getElementById('campName').value.trim();
+        const variableHeaderSelects = document.querySelectorAll('.variable-header-select');
+        const variableHeaders = Array.from(variableHeaderSelects).map(select => select.value.trim());
+
+        if (!mobileRange || !templateId) {
+          messageDiv.textContent = '❗ Please fill in the required fields (Mobile Number Range, Select Template).';
+          messageDiv.className = 'message error';
+          messageDiv.classList.remove('hidden');
+          return;
+        }
+
+        // Check if all variable headers are selected
+        if (variableHeaderSelects.length > 0) {
+          const unselectedVars = Array.from(variableHeaderSelects).filter(select => !select.value.trim());
+          if (unselectedVars.length > 0) {
+            messageDiv.textContent = '❗ Please select column headers for all template variables.';
+            messageDiv.className = 'message error';
+            messageDiv.classList.remove('hidden');
+            return;
+          }
+        }
+
+        let scheduleDate = '';
+        if (scheduleCheckbox.checked) {
+          const dateVal = scheduleDateInput.value;
+          const timeVal = scheduleTimeInput.value;
+
+          if (!dateVal || !timeVal) {
+            messageDiv.textContent = '❗ Please select both date and time for scheduling.';
+            messageDiv.className = 'message error';
+            messageDiv.classList.remove('hidden');
+            return;
+          }
+
+          const [year, month, day] = dateVal.split('-');
+          scheduleDate = `${day}.${month}.${year} ${timeVal}`;
+        }
+
+        sendButton.disabled = true;
+        sendButton.textContent = 'Sending...';
+        messageDiv.classList.add('hidden');
+
+        const selectedTemplate = allTemplates.find(t => t.id == templateId);
+        let isMedia = false;
+        let mediaType = '';
+        let mediaUrl = '';
+
+        if (selectedTemplate?.components) {
+          const header = selectedTemplate.components.find(c => c.type === 'HEADER');
+          if (header) {
+            if (header.format === 'IMAGE' && header.image_url) {
+              isMedia = true;
+              mediaType = 'IMAGE';
+              mediaUrl = header.image_url;
+            } else if (header.format === 'VIDEO' && header.image_url) {
+              isMedia = true;
+              mediaType = 'VIDEO';
+              mediaUrl = header.image_url;
+            }
+          }
+        }
+
+        const data = {
+          mobileRange,
+          templateId: templateId,
+          variableHeaders,
+          campName,
+          isMedia,
+          mediaType,
+          mediaUrl,
+          countryId: user.country_id,
+          scheduleDate
+        };
+
+        google.script.run
+          .withSuccessHandler(function (response) {
+            if (response.success) {
+              messageDiv.textContent = response.message || "✅ WhatsApp messages sent successfully!";
+              messageDiv.className = 'message success';
+            } else {
+              messageDiv.textContent = response.message || "❌ Error sending WhatsApp messages.";
+              messageDiv.className = 'message error';
+            }
+            messageDiv.classList.remove('hidden');
+            sendButton.disabled = false;
+            sendButton.textContent = 'Send WhatsApp Messages';
+          })
+          .withFailureHandler(function (error) {
+            messageDiv.textContent = '❌ An error occurred: ' + error.message;
+            messageDiv.className = 'message error';
+            messageDiv.classList.remove('hidden');
+            sendButton.disabled = false;
+            sendButton.textContent = 'Send WhatsApp Messages';
+            console.error("WhatsApp sending failed:", error);
+          })
+          .sendWhatsappMessagesFromColumnRange(data);
+      }
+    });
+  </script>
+</body>
+
+</html>

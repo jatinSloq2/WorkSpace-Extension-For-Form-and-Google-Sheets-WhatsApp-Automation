@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base target="_top">
+  <title>Form Integration Setup</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      /* background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); */
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    .container {
+      padding: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 3px solid #E4E7EA;
+      animation: slideDown 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      font-weight: 700;
+      color: #075E54;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .header-icon {
+      font-size: 42px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 20px;
+      color: #667781;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .alert-card {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+      border-left: 6px solid #F59E0B;
+      animation: slideIn 0.8s ease-out 0.4s both;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .alert-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #92400E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-card p {
+      margin: 0;
+      font-size: 18px;
+      color: #92400E;
+      font-weight: 500;
+    }
+
+    .method-section {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 32px;
+      margin: 32px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 2px solid #E4E7EA;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .method-section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .method-header {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #075E54;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #E8F5E8;
+      padding-bottom: 16px;
+    }
+
+    .method-card {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      border: 2px solid #25D366;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 20px 0;
+      border-left: 6px solid #25D366;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.1);
+    }
+
+    .method-title {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #075E54;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .method-description {
+      margin: 0 0 20px;
+      font-size: 18px;
+      color: #075E54;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .steps {
+      margin: 20px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      margin: 16px 0;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-left: 4px solid #25D366;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .step:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateX(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #075E54 0%, #25D366 100%);
+      color: white;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .step-content {
+      flex: 1;
+      color: #075E54;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #075E54;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .step-text {
+      font-size: 17px;
+      color: #374151;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .step-code {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      color: #075E54;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      font-weight: 600;
+    }
+
+    .alternative-card {
+      background: linear-gradient(135deg, #FEF7FF 0%, #F3E8FF 100%);
+      border: 2px solid #C084FC;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 20px 0;
+      border-left: 6px solid #C084FC;
+      box-shadow: 0 6px 20px rgba(192, 132, 252, 0.1);
+    }
+
+    .alternative-card .method-title {
+      color: #7C3AED;
+    }
+
+    .alternative-card .method-description {
+      color: #7C3AED;
+    }
+
+    .alternative-card .step {
+      border-left-color: #C084FC;
+    }
+
+    .alternative-card .step-number {
+      background: linear-gradient(135deg, #7C3AED 0%, #C084FC 100%);
+      box-shadow: 0 4px 12px rgba(192, 132, 252, 0.3);
+    }
+
+    .alternative-card .step-content {
+      color: #7C3AED;
+    }
+
+    .alternative-card .step-title {
+      color: #7C3AED;
+    }
+
+    .alternative-card .step-text {
+      color: #581C87;
+    }
+
+    .alternative-card .step-code {
+      color: #7C3AED;
+      border-color: rgba(192, 132, 252, 0.3);
+    }
+
+    .success-card {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      border: 2px solid #25D366;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 32px 0;
+      border-left: 6px solid #25D366;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.15);
+    }
+
+    .success-card h3 {
+      margin: 0 0 16px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #075E54;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .success-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .success-list li {
+      margin: 12px 0;
+      font-size: 18px;
+      color: #075E54;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.5;
+    }
+
+    .success-list li:before {
+      content: "✓";
+      color: #25D366;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .warning-card {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+      border-left: 6px solid #F59E0B;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.1);
+    }
+
+    .warning-card h4 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #92400E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-card p {
+      margin: 0;
+      font-size: 17px;
+      color: #92400E;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+      animation: fadeIn 1s ease-out 0.8s both;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #20BA5A 0%, #0F7A6B 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-primary:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #25D366;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+      }
+
+      .method-header {
+        font-size: 24px;
+      }
+
+      .method-title {
+        font-size: 20px;
+      }
+
+      .step-title {
+        font-size: 18px;
+      }
+
+      .step-text {
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 14px 24px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>
+        <span class="header-icon">📋</span>
+        Connect Your Form to WhatsApp
+      </h1>
+      <p class="subtitle">Set up automatic WhatsApp messages when someone submits your Google Form</p>
+    </div>
+
+    <div class="alert-card">
+      <h3><span>⚠️</span> Setup Required</h3>
+      <p>Your spreadsheet needs to be connected to a Google Form to enable WhatsApp message automation.</p>
+    </div>
+
+    <div class="method-section">
+      <h2 class="method-header">🚀 Method 1: Create a New Form</h2>
+      <div class="method-card">
+        <h3 class="method-title">
+          ✨ Quick & Easy Setup
+          <span class="badge">Recommended</span>
+        </h3>
+        <p class="method-description">This method automatically creates and links a new form to this spreadsheet in just
+          a few clicks.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <div class="step-title">Open the Tools Menu</div>
+              <div class="step-text">In this Google Sheets document, click on <span class="step-code">Tools</span> in
+                the top menu bar</div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <div class="step-title">Create Your Form</div>
+              <div class="step-text">Select <span class="step-code">Create a form</span> from the dropdown menu</div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <div class="step-title">Form Opens Automatically</div>
+              <div class="step-text">A new Google Form will open in a new tab, already connected to this spreadsheet
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <div class="step-title">Customize Your Form</div>
+              <div class="step-text">Add questions, change the title, and customize it for your needs</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="success-card">
+          <h3>🎉 That's It!</h3>
+          <ul class="success-list">
+            <li>Your form is now connected to this spreadsheet</li>
+            <li>All responses will automatically appear as new rows</li>
+            <li>You can now set up WhatsApp automation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="method-section">
+      <h2 class="method-header">🔗 Method 2: Connect Existing Form</h2>
+      <div class="alternative-card">
+        <h3 class="method-title">
+          📝 Link Your Existing Form
+        </h3>
+        <p class="method-description">Use this method if you already have a Google Form that you want to connect to this
+          spreadsheet.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <div class="step-title">Open Your Form</div>
+              <div class="step-text">Go to your existing Google Form at forms.google.com</div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <div class="step-title">Go to Responses</div>
+              <div class="step-text">Click on the <span class="step-code">Responses</span> tab at the top of your form
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <div class="step-title">Click Spreadsheet Icon</div>
+              <div class="step-text">Look for the green spreadsheet icon (📊) and click it</div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <div class="step-title">Select Existing Spreadsheet</div>
+              <div class="step-text">Choose <span class="step-code">Select existing spreadsheet</span> option</div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">5</span>
+            <div class="step-content">
+              <div class="step-title">Find This Spreadsheet</div>
+              <div class="step-text">Browse and select <strong>this current spreadsheet</strong> from your Google Drive
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number">6</span>
+            <div class="step-content">
+              <div class="step-title">Confirm Connection</div>
+              <div class="step-text">Click the <span class="step-code">Select</span> button to complete the connection
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="warning-card">
+          <h4>⚠️ Important Note</h4>
+          <p>This will redirect your form responses to this spreadsheet. Future responses will appear here instead of
+            the previous location.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-card">
+      <h3>✅ What Happens Next</h3>
+      <ul class="success-list">
+        <li>Form responses automatically appear as new rows in this spreadsheet</li>
+        <li>The first column contains timestamps of when forms were submitted</li>
+        <li>Each form question becomes a column header in your sheet</li>
+        <li>You can now set up WhatsApp integration for automated messaging</li>
+        <li>Test your setup by submitting a form response</li>
+      </ul>
+    </div>
+
+    <div class="warning-card">
+      <h4>🧪 Test Your Setup</h4>
+      <p>Submit a test response to your form to verify everything is working correctly. You should see a new row appear
+        in this spreadsheet within a few seconds.</p>
+    </div>
+  </div>
+
+  <script>
+    function checkFormConnection() {
+      const button = document.getElementById('checkAgainBtn');
+      const buttonText = document.getElementById('checkAgainText');
+      
+      // Show loading state
+      button.disabled = true;
+      buttonText.innerHTML = '<span class="spinner"></span>Checking Connection...';
+      
+      // Call the server-side function
+      google.script.run
+        .withSuccessHandler(function(result) {
+          // Hide loading state
+          button.disabled = false;
+          buttonText.innerHTML = '<span class="icon"></span>Check Form Connection';
+          
+          if (result && result.isValid) {
+            // Form is now properly set up
+            const alertCard = document.querySelector('.alert-card');
+            alertCard.style.background = 'linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%)';
+            alertCard.style.borderColor = '#25D366';
+            alertCard.style.borderLeftColor = '#25D366';
+            alertCard.innerHTML = `
+              <h3 style="color: #075E54;"><span>✅</span> Connection Successful!</h3>
+              <p style="color: #075E54;">Your form is now properly connected to this spreadsheet. You can set up WhatsApp automation!</p>
+            `;
+            
+            setTimeout(() => {
+              // Close the dialog after showing success
+              google.script.host.close();
+            }, 3000);
+          } else {
+            // Still has issues
+            alert('Form is not yet connected. Please follow the steps above and try again.');
+          }
+        })
+        .withFailureHandler(function(error) {
+          // Hide loading state
+          button.disabled = false;
+          buttonText.innerHTML = '<span class="icon"></span>Check Form Connection';
+          
+          console.error('Error checking form:', error);
+          alert('Error checking form status. Please try again or follow the manual steps above.');
+        })
+        .checkFormAgainAndClose();
+    }
+
+    // Add interactive enhancements
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add hover sound effect (visual feedback)
+      const stepItems = document.querySelectorAll('.step');
+      stepItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateX(8px) scale(1.02)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateX(0) scale(1)';
+        });
+      });
+
+      // Add click effect to method sections
+      const methodSections = document.querySelectorAll('.method-section');
+      methodSections.forEach(section => {
+        section.addEventListener('click', function() {
+          this.style.transform = 'translateY(-2px) scale(1.01)';
+          setTimeout(() => {
+            this.style.transform = 'translateY(0) scale(1)';
+          }, 150);
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

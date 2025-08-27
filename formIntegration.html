@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base target="_top">
+  <title>Form Integration Settings</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+    }
+
+    .integration-container {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 32px;
+      box-sizing: border-box;
+      animation: fadeIn 0.6s ease-out;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .integration-header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #E4E7EA;
+      animation: slideDown 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .integration-header h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #075E54;
+      letter-spacing: -0.5px;
+    }
+
+    .integration-subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: #667781;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .form-container {
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #075E54;
+      margin-bottom: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .required::after {
+      content: " *";
+      color: #EF4444;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border: 2px solid #E4E7EA;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #FAFAFA;
+      color: #111827;
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #25D366;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
+      transform: translateY(-1px);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='16' height='12' viewBox='0 0 16 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 0L8 6 14 0 16 2 8 10 0 2z' fill='%23667781'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 16px 12px;
+      appearance: none;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #F8F9FA;
+      border: 1px solid #E4E7EA;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #25D366;
+    }
+
+    .checkbox-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #075E54;
+      margin: 0;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .info-box {
+      background: #E8F5E8;
+      border: 1px solid #25D366;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: #075E54;
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .info-box.warning {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .variable-inputs-container {
+      margin-top: 16px;
+    }
+
+    .variable-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 16px;
+      background: #F8F9FA;
+      border-radius: 10px;
+      border: 1px solid #E4E7EA;
+    }
+
+    .variable-input-group label {
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    .variable-input-group select {
+      flex: 1;
+    }
+
+    .variable-input-group button {
+      background: #EF4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      align-self: flex-end;
+    }
+
+    .variable-input-group button:hover {
+      background: #DC2626;
+    }
+
+    .add-variable-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      margin-top: 12px;
+    }
+
+    .add-variable-btn:hover {
+      background: #20BA5A;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .save-button {
+      flex: 1;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.3px;
+    }
+
+    .save-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .save-button:hover::before {
+      left: 100%;
+    }
+
+    .save-button:hover {
+      background: linear-gradient(135deg, #20BA5A 0%, #0F7A6B 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .save-button:disabled {
+      background: #9CA3AF;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .save-button:disabled::before {
+      display: none;
+    }
+
+    .cancel-button {
+      flex: 1;
+      padding: 18px 24px;
+      background: #F3F4F6;
+      color: #374151;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cancel-button:hover {
+      background: #E5E7EB;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .template-preview {
+      border: 2px solid #E4E7EA;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      max-height: 400px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      animation: fadeIn 0.5s ease-out;
+      word-wrap: break-word;
+    }
+
+    .template-preview.hidden {
+      display: none;
+    }
+
+    .preview-header {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #075E54;
+      border-bottom: 2px solid #E4E7EA;
+      padding-bottom: 12px;
+    }
+
+    .template-preview img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: block;
+    }
+
+    .template-preview video {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 200px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .header-text {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #075E54;
+      line-height: 1.4;
+    }
+
+    .body-text {
+      font-size: 16px;
+      color: #374151;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: #667781;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+ .buttons-container {
+      margin-top: 16px;
+    }
+
+    .buttons-container button,
+    .buttons-container a {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .buttons-container button {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .buttons-container a {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      color: #075E54;
+      border: 1px solid #25D366;
+    }
+
+    .message {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      animation: slideIn 0.3s ease-out;
+      line-height: 1.4;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .message.success {
+      background: linear-gradient(135deg, #E8F5E8 0%, #F0F9F0 100%);
+      color: #075E54;
+      border: 2px solid #25D366;
+    }
+
+    .message.error {
+      background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+      color: #DC2626;
+      border: 2px solid #EF4444;
+    }
+
+    .message.hidden {
+      display: none;
+    }
+
+    .loader {
+      display: none;
+      border: 4px solid #E4E7EA;
+      border-top: 4px solid #25D366;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      animation: spin 1s linear infinite;
+      margin: 16px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .variable-note {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 24px;
+      border-left: 4px solid #F59E0B;
+      animation: fadeIn 0.5s ease-out;
+      line-height: 1.5;
+    }
+
+    .variable-note strong {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .variable-note.hidden {
+      display: none;
+    }
+
+    small {
+      color: #667781;
+      font-size: 14px;
+      margin-top: 6px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .template-preview::-webkit-scrollbar,
+    .scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .template-preview::-webkit-scrollbar-track,
+    .scroll-area::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 3px;
+    }
+
+    .template-preview::-webkit-scrollbar-thumb,
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: #25D366;
+      border-radius: 3px;
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+      .integration-container {
+        padding: 20px;
+      }
+
+      .integration-header h2 {
+        font-size: 28px;
+      }
+
+      .integration-subtitle {
+        font-size: 15px;
+      }
+
+      input[type="text"],
+      select,
+      textarea {
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="integration-container">
+    <div class="integration-header">
+      <h2>Form Integration Settings</h2>
+      <p class="integration-subtitle">Auto-send WhatsApp messages when new form responses are submitted</p>
+    </div>
+
+    <div class="form-container">
+      <div class="info-box">
+        <strong>How it works:</strong> When someone submits your Google Form, this integration will automatically send a
+        WhatsApp message using the template and data you configure below.
+      </div>
+
+      <form id="integrationForm">
+        <div class="form-group">
+          <label for="templateSelect" class="required">Select WhatsApp Template</label>
+          <select id="templateSelect" required>
+            <option value="">-- Select a Template --</option>
+            <?!= templates.map(t => `<option value="${t.id}">${t.name} (${t.language})</option>`).join('') ?>
+          </select>
+        </div>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="templatePreview" class="template-preview hidden">
+          <div class="preview-header">Template Preview</div>
+          <div id="previewContent"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="campName" class="required">Campaign Name</label>
+          <input type="text" id="campName" placeholder="e.g., Form Auto-Response" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneColumn" class="required">Phone Number Column Header</label>
+          <select id="phoneColumn" required>
+            <option value="">-- Select Phone Column --</option>
+          </select>
+          <small>
+            This should be the column header in your sheet that contains phone numbers
+          </small>
+        </div>
+
+        <div id="variableHeadersContainer"></div>
+
+        <div class="variable-note hidden" id="variablePara">
+          <strong>Variable Headers:</strong> If your template has {{1}}, {{2}}, select column headers that contain the
+          data for these variables. The system will use these values from your spreadsheet columns in order.
+        </div>
+
+        <div class="checkbox-container">
+          <input type="checkbox" id="enableIntegration">
+          <label for="enableIntegration" class="checkbox-label">Enable form integration</label>
+        </div>
+
+        <div class="info-box warning">
+          <strong>Important:</strong> Make sure your form responses are being saved to this Google Sheet, and the column
+          headers match exactly what you select below.
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="cancel-button" onclick="google.script.host.close()">Cancel</button>
+          <button type="submit" class="save-button" id="saveButton">Save Settings</button>
+        </div>
+      </form>
+
+      <div id="message" class="message hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    const allTemplates = <?!= JSON.stringify(templates) ?>;
+    const existingSettings = <?!= JSON.stringify(settings) ?>;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const templateSelect = document.getElementById('templateSelect');
+      const templatePreview = document.getElementById('templatePreview');
+      const previewContent = document.getElementById('previewContent');
+      const integrationForm = document.getElementById('integrationForm');
+      const saveButton = document.getElementById('saveButton');
+      const messageDiv = document.getElementById('message');
+      const variablePara = document.getElementById('variablePara');
+      const loader = document.getElementById('loader');
+      const phoneColumn = document.getElementById('phoneColumn');
+      const campName = document.getElementById('campName');
+      const enableIntegration = document.getElementById('enableIntegration');
+      const variableHeadersContainer = document.getElementById('variableHeadersContainer');
+
+      // Load sheet headers
+      google.script.run
+  .withSuccessHandler(function(headers) {
+    phoneColumn.innerHTML = '<option value="">-- Select Phone Column --</option>';
+    headers.forEach(header => {
+      const option = document.createElement('option');
+      option.value = header;
+      option.textContent = header;
+      phoneColumn.appendChild(option);
+    });
+
+    // Restore phone column here AFTER headers are filled
+    if (existingSettings && existingSettings.phoneColumn) {
+      phoneColumn.value = existingSettings.phoneColumn;
+    }
+
+    // Populate variable header selects
+    populateVariableSelects(headers);
+  })
+  .getSheetHeaders();
+
+      // Load existing settings if available
+      if (existingSettings) {
+        templateSelect.value = existingSettings.templateId || '';
+        campName.value = existingSettings.campName || 'Form Integration';
+        phoneColumn.value = existingSettings.phoneColumn || '';
+        enableIntegration.checked = existingSettings.enabled || false;
+
+        // Trigger template change to load preview and variables
+        if (existingSettings.templateId) {
+          setTimeout(() => {
+            templateSelect.dispatchEvent(new Event('change'));
+          }, 500);
+        }
+      } else {
+        campName.value = 'Form Integration';
+      }
+
+      function populateVariableSelects(headers) {
+        const selects = variableHeadersContainer.querySelectorAll('select');
+        selects.forEach(select => {
+          const currentValue = select.value;
+          select.innerHTML = '<option value="">-- Select Column --</option>';
+          headers.forEach(header => {
+            const option = document.createElement('option');
+            option.value = header;
+            option.textContent = header;
+            if (header === currentValue) option.selected = true;
+            select.appendChild(option);
+          });
+        });
+      }
+
+      function renderTemplatePreview(template) {
+        if (!template) {
+          templatePreview.classList.add('hidden');
+          return;
+        }
+
+        previewContent.innerHTML = '';
+        templatePreview.classList.remove('hidden');
+
+        template.components.forEach(component => {
+          if (component.type === 'HEADER') {
+            if (component.format === 'IMAGE' && component.image_url) {
+              const img = document.createElement('img');
+              img.src = component.image_url;
+              img.alt = 'Template Header Image';
+              previewContent.appendChild(img);
+            } else if (component.format === 'VIDEO' && component.image_url) {
+              const video = document.createElement('video');
+              video.src = component.image_url;
+              video.controls = true;
+              video.style.width = '100%';
+              video.style.maxHeight = '200px';
+              video.style.objectFit = 'contain';
+              previewContent.appendChild(video);
+            } else if (component.format === 'TEXT' && component.text) {
+              const headerText = document.createElement('p');
+              headerText.className = 'header-text';
+              headerText.textContent = component.text;
+              previewContent.appendChild(headerText);
+            }
+          } else if (component.type === 'BODY' && component.text) {
+            const bodyText = document.createElement('p');
+            bodyText.className = 'body-text';
+            bodyText.textContent = component.text;
+            previewContent.appendChild(bodyText);
+          } else if (component.type === 'FOOTER' && component.text) {
+            const footerText = document.createElement('p');
+            footerText.className = 'footer-text';
+            footerText.textContent = component.text;
+            previewContent.appendChild(footerText);
+          } else if (component.type === 'BUTTONS' && component.buttons.length > 0) {
+            const buttonsContainer = document.createElement('div');
+            buttonsContainer.className = 'buttons-container';
+
+            component.buttons.forEach(button => {
+              if (button.type === 'PHONE_NUMBER') {
+                const link = document.createElement('a');
+                link.href = `tel:${button.number}`;
+                link.textContent = button.text;
+                link.target = '_blank';
+                buttonsContainer.appendChild(link);
+              } else if (button.type === 'URL') {
+                const link = document.createElement('a');
+                link.href = button.url;
+                link.textContent = button.text;
+                link.target = '_blank';
+                buttonsContainer.appendChild(link);
+              } else if (button.type === 'QUICK_REPLY') {
+                const quickBtn = document.createElement('button');
+                quickBtn.textContent = button.text;
+                quickBtn.disabled = true;
+                buttonsContainer.appendChild(quickBtn);
+              }
+            });
+
+            previewContent.appendChild(buttonsContainer);
+          }
+        });
+      }
+
+      function checkIfTemplateHasVariables(template) {
+  variableHeadersContainer.innerHTML = '';
+  const varSet = new Set();
+
+  if (template?.components) {
+    template.components.forEach(component => {
+      if (component.type === 'BODY' && component.text) {
+        const matches = component.text.match(/{{\d+}}/g);
+        if (matches) matches.forEach(v => varSet.add(v));
+      }
+    });
+  }
+
+  const sortedVars = Array.from(varSet).sort((a, b) =>
+    parseInt(a.replace(/[{}]/g, '')) - parseInt(b.replace(/[{}]/g, ''))
+  );
+
+  if (sortedVars.length > 0) {
+    variablePara.classList.remove('hidden');
+
+    const containerDiv = document.createElement('div');
+    containerDiv.className = 'form-group';
+
+    const label = document.createElement('label');
+    label.textContent = 'Variable Column Headers';
+    containerDiv.appendChild(label);
+
+    const innerContainer = document.createElement('div');
+    innerContainer.className = 'variable-inputs-container';
+
+    sortedVars.forEach((v, index) => {
+      const variableGroup = document.createElement('div');
+      variableGroup.className = 'variable-input-group';
+
+      const label = document.createElement('label');
+      label.textContent = `Header for ${v}`;
+      variableGroup.appendChild(label);
+
+      const select = document.createElement('select');
+      select.className = 'variable-header-select';
+      select.dataset.variableIndex = index; // index ties to saved order
+
+      const defaultOption = document.createElement('option');
+      defaultOption.value = '';
+      defaultOption.textContent = `-- Select column for ${v} --`;
+      select.appendChild(defaultOption);
+
+      variableGroup.appendChild(select);
+      innerContainer.appendChild(variableGroup);
+    });
+
+    containerDiv.appendChild(innerContainer);
+    variableHeadersContainer.appendChild(containerDiv);
+
+    // ✅ Populate headers + restore saved values
+    google.script.run.withSuccessHandler(function (headers) {
+      const selects = variableHeadersContainer.querySelectorAll('.variable-header-select');
+
+      selects.forEach((select, index) => {
+        select.innerHTML = '<option value="">-- Select Column --</option>';
+        headers.forEach(header => {
+          const option = document.createElement('option');
+          option.value = header;
+          option.textContent = header;
+          select.appendChild(option);
+        });
+
+        // Restore saved values here
+        if (existingSettings?.variableHeaders && existingSettings.variableHeaders[index]) {
+          select.value = existingSettings.variableHeaders[index];
+        }
+      });
+    }).getSheetHeaders();
+  } else {
+    variablePara.classList.add('hidden');
+  }
+}
+
+
+      templateSelect.addEventListener('change', function () {
+        const selectedId = this.value;
+
+        if (!selectedId) {
+          loader.style.display = 'none';
+          previewContent.innerHTML = '';
+          templatePreview.classList.add('hidden');
+          checkIfTemplateHasVariables(null);
+          return;
+        }
+
+        loader.style.display = 'block';
+        previewContent.innerHTML = '';
+        templatePreview.classList.add('hidden');
+
+        google.script.run
+          .withSuccessHandler(function (template) {
+            loader.style.display = 'none';
+            renderTemplatePreview(template);
+            checkIfTemplateHasVariables(template);
+          })
+          .withFailureHandler(function (err) {
+            loader.style.display = 'none';
+            console.error("Error fetching template:", err);
+            previewContent.innerHTML = '<p style="color: #EF4444;">Failed to load template preview.</p>';
+            templatePreview.classList.remove('hidden');
+          })
+          .getTemplateById(parseInt(selectedId));
+      });
+
+      integrationForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveIntegrationSettings();
+      });
+
+      function saveIntegrationSettings() {
+        const templateId = templateSelect.value;
+        const campaignName = campName.value.trim();
+        const phoneColumnHeader = phoneColumn.value;
+        const enabled = enableIntegration.checked;
+
+        if (!templateId || !campaignName || !phoneColumnHeader) {
+          messageDiv.textContent = 'Please fill in all required fields.';
+          messageDiv.className = 'message error';
+          messageDiv.classList.remove('hidden');
+          return;
+        }
+
+        // Collect variable headers
+        const variableSelects = variableHeadersContainer.querySelectorAll('.variable-header-select');
+        const variableHeaders = Array.from(variableSelects)
+          .map(select => select.value)
+          .filter(value => value.trim() !== '');
+
+        const settings = {
+          templateId: templateId,
+          campName: campaignName,
+          phoneColumn: phoneColumnHeader,
+          variableHeaders: variableHeaders,
+          enabled: enabled
+        };
+
+        saveButton.disabled = true;
+        saveButton.textContent = 'Saving...';
+        messageDiv.classList.add('hidden');
+
+        google.script.run
+          .withSuccessHandler(function (response) {
+            if (response.success) {
+              messageDiv.textContent = 'Settings saved successfully! Form integration is ' + (enabled ? 'enabled' : 'disabled') + '.';
+              messageDiv.className = 'message success';
+            } else {
+              messageDiv.textContent = 'Error saving settings: ' + (response.message || 'Unknown error');
+              messageDiv.className = 'message error';
+            }
+            messageDiv.classList.remove('hidden');
+            saveButton.disabled = false;
+            saveButton.textContent = 'Save Settings';
+          })
+          .withFailureHandler(function (error) {
+            messageDiv.textContent = 'Error saving settings: ' + error.message;
+            messageDiv.className = 'message error';
+            messageDiv.classList.remove('hidden');
+            saveButton.disabled = false;
+            saveButton.textContent = 'Save Settings';
+            console.error("Save settings failed:", error);
+          })
+          .saveFormIntegrationSettings(settings);
+      }
+    });
+  </script>
+</body>
+
+</html>

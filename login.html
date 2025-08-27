@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <base target="_top">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 32px;
+      box-sizing: border-box;
+      transform: translateY(0);
+      opacity: 1;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes slideIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .welcome-text {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    .welcome-text h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #075E54;
+      letter-spacing: -0.4px;
+    }
+
+    .welcome-text p {
+      margin: 0;
+      font-size: 16px;
+      color: #667781;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .input-container {
+      position: relative;
+      animation: fadeIn 0.6s ease-out both;
+    }
+
+    .input-container:nth-child(1) {
+      animation-delay: 0.4s;
+    }
+
+    .input-container:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid #E4E7EA;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #111827;
+      box-sizing: border-box;
+      background: #FAFAFA;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #25D366;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    input::placeholder {
+      color: #9CA3AF;
+      transition: color 0.3s ease;
+      font-weight: 400;
+      font-size: 15px;
+    }
+
+    input:focus::placeholder {
+      color: #D1D5DB;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-out 0.6s both;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-btn:hover::before {
+      left: 100%;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #20BA5A 0%, #0F7A6B 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+    }
+
+    .login-btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
+    }
+
+    .login-btn:disabled {
+      background: #9CA3AF;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-btn:disabled::before {
+      display: none;
+    }
+
+    #status {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 16px;
+      text-align: center;
+      min-height: 20px;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease-out 0.7s both;
+    }
+
+    .status-loading {
+      color: #667781;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .status-success {
+      color: #25D366;
+      animation: bounceIn 0.5s ease-out;
+    }
+
+    .status-error {
+      color: #E53E3E;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      70% {
+        transform: scale(0.9);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      10%,
+      30%,
+      50%,
+      70%,
+      90% {
+        transform: translateX(-4px);
+      }
+
+      20%,
+      40%,
+      60%,
+      80% {
+        transform: translateX(4px);
+      }
+    }
+
+    .loading-dots::after {
+      content: '';
+      animation: dots 1.5s steps(5, end) infinite;
+    }
+
+    @keyframes dots {
+
+      0%,
+      20% {
+        content: '';
+      }
+
+      40% {
+        content: '.';
+      }
+
+      60% {
+        content: '..';
+      }
+
+      80%,
+      100% {
+        content: '...';
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 24px;
+      }
+
+      .welcome-text h2 {
+        font-size: 24px;
+      }
+
+      .welcome-text p {
+        font-size: 15px;
+      }
+
+      input {
+        font-size: 15px;
+        padding: 14px 18px;
+      }
+
+      .login-btn {
+        font-size: 16px;
+        padding: 14px;
+      }
+
+      #status {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="welcome-text">
+      <h2>Welcome Back</h2>
+    </div>
+    <div class="form-group">
+      <div class="input-container">
+        <input type="email" id="email" placeholder="Enter your email" autocomplete="email" />
+      </div>
+      <div class="input-container">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+      </div>
+      <button class="login-btn" id="loginBtn" onclick="login()">Sign In</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function login() {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const statusEl = document.getElementById("status");
+        const loginBtn = document.getElementById("loginBtn");
+        statusEl.className = "";
+        if (!email || !password) {
+            statusEl.className = "status-error";
+            statusEl.textContent = "Please fill in all fields";
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            statusEl.className = "status-error";
+            statusEl.textContent = "Please enter a valid email address";
+            return;
+        }
+
+        // Show loading state
+        statusEl.className = "status-loading loading-dots";
+        statusEl.textContent = "Signing you in";
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Signing In...";
+
+        google.script.run
+          .withSuccessHandler(function(response) {
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Sign In";
+            
+            if (response.success) {
+              statusEl.className = "status-success";
+              statusEl.textContent = "Welcome! Redirecting...";
+              
+              // Smooth transition before closing
+              setTimeout(() => {
+                document.querySelector('.login-container').style.transform = 'translateY(-20px)';
+                document.querySelector('.login-container').style.opacity = '0';
+                setTimeout(() => google.script.host.close(), 300);
+              }, 1200);
+            } else {
+              statusEl.className = "status-error";
+              statusEl.textContent = response.message || "Login failed. Please try again.";
+            }
+          })
+          .withFailureHandler(function(error) {
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Sign In";
+            statusEl.className = "status-error";
+            statusEl.textContent = "Connection error. Please check your internet and try again.";
+            console.error("Login error:", error);
+          })
+          .handleLogin(email, password);
+    }
+
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    // Enhanced enter key support
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            const loginBtn = document.getElementById("loginBtn");
+            if (!loginBtn.disabled) {
+                login();
+            }
+        }
+    });
+
+    // Focus management for better UX
+    document.addEventListener('DOMContentLoaded', function() {
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        
+        // Auto-focus email field
+        setTimeout(() => emailInput.focus(), 500);
+        
+        // Move to password when email is complete
+        emailInput.addEventListener('blur', function() {
+            if (emailInput.value && isValidEmail(emailInput.value)) {
+                passwordInput.focus();
+            }
+        });
+    });
+  </script>
+</body>
+
+</html>
